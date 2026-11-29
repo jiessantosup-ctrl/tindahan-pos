@@ -10,17 +10,17 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    html, body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; overflow-x: hidden; max-width: 100vw; }
+    html, body { font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; max-width: 100vw; }
     .tabular { font-variant-numeric: tabular-nums; }
     @media (max-width: 640px) {
       input, select, textarea { font-size: 16px !important; }
     }
   </style>
 </head>
-<body class="text-slate-800 antialiased">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased transition-colors">
 
-<!-- ==================== 1. PUBLIC LANDING PAGE (Interactive Sneak Peek) ==================== -->
-  <div id="landingView" class="min-h-screen flex flex-col bg-gradient-to-b from-emerald-50/70 via-white to-slate-50">
+  <!-- ==================== 1. PUBLIC LANDING PAGE (Interactive Sneak Peek) ==================== -->
+  <div id="landingView" class="min-h-screen flex flex-col bg-gradient-to-b from-emerald-50/70 via-white to-slate-50 text-slate-800">
     <!-- Minimal Floating Top Bar -->
     <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-slate-200/70">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
@@ -34,7 +34,7 @@
             <span class="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px] font-extrabold">?</span>
             <span class="hidden sm:inline" data-i18n="hiwBtnShort">How It Works</span>
           </button>
-          <button onclick="toggleGlobalLang()" class="px-2.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:bg-slate-50 transition" id="landingLangBtn">EN | TL</button>
+          <button onclick="toggleGlobalLang()" class="px-2.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:bg-slate-50 transition cursor-pointer" id="landingLangBtn">EN | TL</button>
           <button onclick="openAuthModal('login')" class="px-3.5 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer" data-i18n="signIn">Sign In</button>
         </div>
       </div>
@@ -73,7 +73,6 @@
         </div>
 
         <div class="bg-white/95 backdrop-blur-md rounded-[2rem] border border-slate-200/90 shadow-2xl overflow-hidden">
-          <!-- Preview App Top Bar -->
           <div class="px-5 py-3.5 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
               <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center">AJ</div>
@@ -85,7 +84,6 @@
             <button onclick="resetDemoPreview()" class="text-[11px] font-bold text-slate-400 hover:text-slate-700 cursor-pointer">Reset Demo</button>
           </div>
 
-          <!-- Preview Live KPIs -->
           <div class="p-4 sm:p-5">
             <div class="grid grid-cols-3 gap-2.5 mb-4">
               <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
@@ -102,14 +100,12 @@
               </div>
             </div>
 
-            <!-- Preview Switcher Tabs -->
             <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl mb-4 text-xs font-bold">
               <button id="demoTabPos" onclick="switchDemoTab('pos')" class="py-1.5 rounded-lg bg-white text-emerald-700 shadow-2xs cursor-pointer">🏪 Paninda</button>
               <button id="demoTabUtang" onclick="switchDemoTab('utang')" class="py-1.5 rounded-lg text-slate-600 cursor-pointer">📒 Utang</button>
               <button id="demoTabExcel" onclick="switchDemoTab('excel')" class="py-1.5 rounded-lg text-slate-600 cursor-pointer">📊 Excel</button>
             </div>
 
-            <!-- Sneak Peek View 1: POS & Paninda -->
             <div id="demoViewPos" class="space-y-2.5">
               <div class="flex items-center justify-between p-3 rounded-2xl bg-white border border-slate-200/80">
                 <div>
@@ -134,7 +130,6 @@
               </div>
             </div>
 
-            <!-- Sneak Peek View 2: Utang Listahan -->
             <div id="demoViewUtang" class="hidden space-y-2.5">
               <div id="demoUtangCard" class="flex items-center justify-between p-3 rounded-2xl bg-white border border-slate-200/80">
                 <div>
@@ -145,7 +140,6 @@
               </div>
             </div>
 
-            <!-- Sneak Peek View 3: Excel Backup -->
             <div id="demoViewExcel" class="hidden p-4 rounded-2xl bg-slate-50 border border-slate-200/70 text-center space-y-2.5">
               <p class="text-xs font-extrabold text-slate-900">Multi-Tab Excel Report (.xlsx)</p>
               <p class="text-[11px] text-slate-500 leading-relaxed">Includes Tab 1: <strong>Inventory_and_Sales</strong> (Puhunan, Benta, Tubo) & Tab 2: <strong>Utang_Listahan</strong>.</p>
@@ -178,62 +172,63 @@
     </main>
   </div>
 
-<!-- ================= HOW IT WORKS MODAL ================= -->
-<div id="howItWorksModal" onclick="if(event.target===this)closeHowItWorks()" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-  <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-    <button onclick="closeHowItWorks()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold hover:bg-slate-200 cursor-pointer">✕</button>
+  <!-- ================= HOW IT WORKS MODAL ================= -->
+  <div id="howItWorksModal" onclick="if(event.target===this)closeHowItWorks()" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto text-slate-800">
+      <button onclick="closeHowItWorks()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold hover:bg-slate-200 cursor-pointer">✕</button>
 
-    <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2" data-i18n="hiwBadge">Paano Gamitin</span>
-    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-1" data-i18n="hiwTitle">4 Simpleng Hakbang para sa Tindahan Mo</h2>
-    <p class="text-slate-500 text-xs sm:text-sm mb-5" data-i18n="hiwSub">Walang kailangan i-install. Gumagana sa kahit anong phone o laptop.</p>
+      <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2" data-i18n="hiwBadge">Paano Gamitin</span>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-1" data-i18n="hiwTitle">4 Simpleng Hakbang para sa Tindahan Mo</h2>
+      <p class="text-slate-500 text-xs sm:text-sm mb-5" data-i18n="hiwSub">Walang kailangan i-install. Gumagana sa kahit anong phone o laptop.</p>
 
-    <div class="space-y-3">
-      <div class="flex gap-3 items-start bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
-        <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">1</div>
-        <div>
-          <h3 class="font-bold text-slate-900 text-sm" data-i18n="hiwS1Title">Mag-Sign Up (7 Days Libre)</h3>
-          <p class="text-slate-600 text-xs leading-relaxed mt-0.5" data-i18n="hiwS1Desc">Mag-login gamit ang Facebook o email. Pwede mong i-load agad ang 10 starter sari-sari items para hindi ka magsimula sa zero.</p>
+      <div class="space-y-3">
+        <div class="flex gap-3 items-start bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+          <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">1</div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm" data-i18n="hiwS1Title">Mag-Sign Up (7 Days Libre)</h3>
+            <p class="text-slate-600 text-xs leading-relaxed mt-0.5" data-i18n="hiwS1Desc">Mag-login gamit ang Facebook o email sa ilang segundo. Pwede mong i-customize ang pangalan ng tindahan sa Me tab.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 items-start bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+          <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">2</div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm" data-i18n="hiwS2Title">1-Tap Benta & Restock</h3>
+            <p class="text-slate-600 text-xs leading-relaxed mt-0.5" data-i18n="hiwS2Desc">Pindutin lang ang <strong>-1 Benta</strong> tuwing may bumibili o <strong>+5</strong> pag nag-restock. Automatic nang kinukuwenta ang benta at tubo.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 items-start bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+          <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">3</div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm" data-i18n="hiwS3Title">Ilista ang Utang</h3>
+            <p class="text-slate-600 text-xs leading-relaxed mt-0.5" data-i18n="hiwS3Desc">Itala ang pangalan at halaga ng utang ng suki. May 1-tap <strong>Bayad Na ✓</strong> button para hindi na mawawala ang listahan.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 items-start bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+          <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">4</div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm" data-i18n="hiwS4Title">I-Download ang Excel (.xlsx)</h3>
+            <p class="text-slate-600 text-xs leading-relaxed mt-0.5" data-i18n="hiwS4Desc">Kahit kailan, i-click ang <strong>Download Excel</strong> para makuha ang kumpletong kopya ng inventory, benta, tubo, at utang.</p>
+          </div>
         </div>
       </div>
 
-      <div class="flex gap-3 items-start bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
-        <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">2</div>
-        <div>
-          <h3 class="font-bold text-slate-900 text-sm" data-i18n="hiwS2Title">1-Tap Benta & Restock</h3>
-          <p class="text-slate-600 text-xs leading-relaxed mt-0.5" data-i18n="hiwS2Desc">Pindutin lang ang <strong>-1 Benta</strong> tuwing may bumibili o <strong>+ Restock</strong> pag nag-grocery. Automatic nang kinukuwenta ang benta at tubo.</p>
-        </div>
-      </div>
-
-      <div class="flex gap-3 items-start bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
-        <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">3</div>
-        <div>
-          <h3 class="font-bold text-slate-900 text-sm" data-i18n="hiwS3Title">Ilista ang Utang</h3>
-          <p class="text-slate-600 text-xs leading-relaxed mt-0.5" data-i18n="hiwS3Desc">Itala ang pangalan at halaga ng utang ng suki. May 1-tap <strong>Bayad Na ✓</strong> button para hindi na mawawala ang listahan.</p>
-        </div>
-      </div>
-
-      <div class="flex gap-3 items-start bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
-        <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">4</div>
-        <div>
-          <h3 class="font-bold text-slate-900 text-sm" data-i18n="hiwS4Title">I-Download ang Excel (.xlsx)</h3>
-          <p class="text-slate-600 text-xs leading-relaxed mt-0.5" data-i18n="hiwS4Desc">Kahit kailan, i-click ang <strong>Download Excel</strong> para makuha ang kumpletong kopya ng inventory, benta, tubo, at utang.</p>
-        </div>
-      </div>
+      <button onclick="closeHowItWorks(); openAuthModal('signup');" class="mt-6 w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer shadow-sm" data-i18n="hiwCta">
+        Subukan nang Libre (7 Days) →
+      </button>
     </div>
-
-    <button onclick="closeHowItWorks(); openAuthModal('signup');" class="mt-6 w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer shadow-sm" data-i18n="hiwCta">
-      Subukan nang Libre (7 Days) →
-    </button>
   </div>
-</div>
-<!-- ==================== 2. AUTH MODAL (SIGNUP / LOGIN) ==================== -->
+
+  <!-- ==================== 2. AUTH MODAL (SIGNUP / LOGIN) ==================== -->
   <div id="authModal" onclick="if(event.target===this)closeAuthModal()" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative text-slate-800">
       <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold hover:bg-slate-200 cursor-pointer">✕</button>
 
       <div class="text-center mb-5">
         <h3 class="text-xl font-extrabold text-slate-900">Welcome to TindahanPOS</h3>
-        <p class="text-xs text-slate-500 mt-1">Customize your store name & language anytime inside Settings.</p>
+        <p class="text-xs text-slate-500 mt-1">Customize your store name, theme & language anytime inside the Me tab.</p>
       </div>
 
       <button type="button" onclick="signInWithFacebook()" class="w-full py-3.5 px-4 bg-[#1877F2] hover:bg-[#166FE5] text-white rounded-2xl font-bold text-sm cursor-pointer flex items-center justify-center gap-2.5 shadow-sm transition mb-4">
@@ -274,24 +269,22 @@
   <!-- ==================== 3. LOGGED-IN STORE APP ==================== -->
   <div id="appView" class="hidden min-h-screen pb-24">
     <!-- Top Bar -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
       <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
         <div class="flex items-center gap-2 truncate">
           <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0">T</div>
-          <span id="headerStoreName" class="font-extrabold text-base text-slate-900 truncate">My Sari-Sari Store</span>
+          <span id="headerStoreName" class="font-extrabold text-base text-slate-900 dark:text-white truncate">My Sari-Sari Store</span>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="toggleAppLang()" id="appLangBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-extrabold text-slate-700">TL</button>
-          <button onclick="handleLogout()" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-red-600">Logout</button>
+          <button onclick="switchMainTab('me')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-extrabold flex items-center justify-center cursor-pointer" title="Account & Settings">👤</button>
         </div>
       </div>
 
       <!-- Trial Countdown Banner -->
-      <!-- Trial Countdown Banner -->
-      <div class="bg-amber-50 border-b border-amber-200">
+      <div class="bg-amber-50 dark:bg-amber-950/60 border-b border-amber-200 dark:border-amber-900">
         <div id="trialBanner" class="px-3 sm:px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 max-w-4xl mx-auto">
-          <span id="trialText" class="font-bold text-amber-800">⏳ Loading trial status...</span>
-          <button onclick="openUpgradeModal()" class="px-2.5 py-1 rounded-md bg-amber-600 text-white font-bold hover:bg-amber-700 shrink-0" data-i18n="upgradeBtn">Upgrade ₱149/mo</button>
+          <span id="trialText" class="font-bold text-amber-800 dark:text-amber-300">⏳ Loading trial status...</span>
+          <button onclick="openUpgradeModal()" class="px-2.5 py-1 rounded-md bg-amber-600 text-white font-bold hover:bg-amber-700 shrink-0 cursor-pointer" data-i18n="upgradeBtn">Upgrade ₱149/mo</button>
         </div>
       </div>
     </header>
@@ -299,19 +292,19 @@
     <main class="max-w-4xl mx-auto px-4 pt-4">
       <!-- 4 KPI Cards -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
-        <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+        <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800">
           <p class="text-[11px] font-bold uppercase text-slate-400" data-i18n="kpiSales">Benta Ngayon</p>
-          <p id="kpiSalesVal" class="text-xl font-extrabold text-slate-900 tabular mt-0.5">₱0.00</p>
+          <p id="kpiSalesVal" class="text-xl font-extrabold text-slate-900 dark:text-white tabular mt-0.5">₱0.00</p>
         </div>
-        <div class="bg-white p-3.5 rounded-2xl border border-slate-200">
+        <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800">
           <p class="text-[11px] font-bold uppercase text-slate-400" data-i18n="kpiProfit">Tubo (Kita)</p>
           <p id="kpiProfitVal" class="text-xl font-extrabold text-emerald-600 tabular mt-0.5">₱0.00</p>
         </div>
-        <div onclick="filterLowStock()" class="bg-white p-3.5 rounded-2xl border border-slate-200 cursor-pointer hover:border-amber-400">
+        <div onclick="filterLowStock()" class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-amber-400">
           <p class="text-[11px] font-bold uppercase text-slate-400" data-i18n="kpiLow">Paubos Na</p>
           <p id="kpiLowVal" class="text-xl font-extrabold text-amber-600 tabular mt-0.5">0</p>
         </div>
-        <div onclick="switchAppTab('utang')" class="bg-white p-3.5 rounded-2xl border border-slate-200 cursor-pointer hover:border-red-400">
+        <div onclick="switchMainTab('utang')" class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-red-400">
           <p class="text-[11px] font-bold uppercase text-slate-400" data-i18n="kpiUtang">Kabuuang Utang</p>
           <p id="kpiUtangVal" class="text-xl font-extrabold text-red-600 tabular mt-0.5">₱0.00</p>
         </div>
@@ -319,11 +312,10 @@
 
       <!-- TAB 1: POS & PANINDA -->
       <section id="secPos">
-        <div class="flex gap-2 mb-4">
-          <div class="flex flex-col sm:flex-row gap-2 mb-4">
-          <input id="searchInput" oninput="renderItems()" type="text" placeholder="Search paninda..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-emerald-600" />
+        <div class="flex flex-col sm:flex-row gap-2 mb-4">
+          <input id="searchInput" oninput="renderItems()" type="text" placeholder="Search paninda..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-600" />
           <div class="flex gap-2">
-            <select id="catFilter" onchange="renderItems()" class="flex-1 sm:w-48 px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none focus:border-emerald-600">
+            <select id="catFilter" onchange="renderItems()" class="flex-1 sm:w-48 px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-emerald-600">
               <option value="ALL">All Categories</option>
               <option value="Beverages (Softdrinks & Juice)">Beverages</option>
               <option value="Coffee & Milk Sachets">Coffee & Milk</option>
@@ -342,14 +334,13 @@
               <option value="School & Office Supplies">School Supplies</option>
               <option value="General / Others">General / Others</option>
             </select>
-            <button onclick="openAddItemModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shrink-0" data-i18n="addItemBtn">+ Paninda</button>
+            <button onclick="openAddItemModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shrink-0 cursor-pointer" data-i18n="addItemBtn">+ Paninda</button>
           </div>
         </div>
-         
-        </div>
+
         <div id="lowStockFilterNotice" class="hidden mb-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 flex justify-between items-center">
           <span>Showing Low Stock Items Only</span>
-          <button onclick="clearLowStockFilter()" class="underline">Show All</button>
+          <button onclick="clearLowStockFilter()" class="underline cursor-pointer">Show All</button>
         </div>
         <div id="itemsList" class="space-y-2.5"></div>
       </section>
@@ -357,111 +348,27 @@
       <!-- TAB 2: UTANG LISTAHAN -->
       <section id="secUtang" class="hidden">
         <div class="flex items-center justify-between mb-4">
-          <h2 class="text-lg font-extrabold text-slate-900" data-i18n="utangTitle">Mga may Utang</h2>
-          <button onclick="openAddUtangModal()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold" data-i18n="addUtangBtn">+ Bagong Utang</button>
+          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white" data-i18n="utangTitle">Mga may Utang</h2>
+          <button onclick="openAddUtangModal()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold cursor-pointer" data-i18n="addUtangBtn">+ Bagong Utang</button>
         </div>
         <div id="utangList" class="space-y-2.5"></div>
       </section>
 
-
-          <div>
-            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Store Name (Pangalan ng Tindahan)</label>
-            <div class="flex gap-2">
-              <input id="editStoreNameInput" type="text" placeholder="e.g., Ate Joy's Sari-Sari Store" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-              <button onclick="saveStoreSettings()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">Save</button>
-            </div>
-          </div>
-          <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-600">App Language (Taglish / English)</span>
-            <button onclick="toggleAppLang()" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-bold cursor-pointer">Switch Language</button>
-          </div>
-          <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-600">Reset Today's Sold Counter (New Day)</span>
-            <button onclick="resetDailySales()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer">Reset Today</button>
-          </div>
+      <!-- TAB 3: EXCEL EXPORT -->
+      <section id="secExcel" class="hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center text-xl">📊</div>
+          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white" data-i18n="excelTitle">Dedicated Excel (.xlsx) Backup</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed" data-i18n="excelDesc">
+            I-download ang kumpletong multi-tab Excel file ng tindahan mo (Inventory, Benta at Tubo, at Utang Listahan).
+          </p>
+          <button onclick="exportToExcel()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm cursor-pointer" data-i18n="downloadExcelBtn">
+            📥 I-download ang Excel File (.xlsx)
+          </button>
         </div>
-<!-- BOTTOM NAVIGATION BAR (4 Tabs) -->
-    <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
-      <div class="max-w-5xl mx-auto grid grid-cols-4 h-16">
-        <button id="navPos" onclick="switchMainTab('pos')" class="flex flex-col items-center justify-center gap-1 text-emerald-600 font-extrabold text-[11px] cursor-pointer">
-          <span class="text-lg">🏪</span>
-          <span data-i18n="tabPos">POS & Paninda</span>
-        </button>
-        <button id="navUtang" onclick="switchMainTab('utang')" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-bold text-[11px] cursor-pointer">
-          <span class="text-lg">📒</span>
-          <span data-i18n="tabUtang">Utang Listahan</span>
-        </button>
-        <button id="navExcel" onclick="switchMainTab('excel')" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-bold text-[11px] cursor-pointer">
-          <span class="text-lg">📊</span>
-          <span>Excel</span>
-        </button>
-        <button id="navMe" onclick="switchMainTab('me')" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-bold text-[11px] cursor-pointer">
-          <span class="text-lg">👤</span>
-          <span>Me</span>
-        </button>
-      </div>
-    </nav>
-  <!-- ADD ITEM MODAL -->
-  <div id="addItemModal" onclick="if(event.target===this)this.classList.add('hidden')" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
-    <form onsubmit="saveNewItem(event)" class="bg-white rounded-3xl max-w-md w-full p-6 space-y-3">
-      <h3 class="font-extrabold text-lg text-slate-900">Add Paninda</h3>
+      </section>
 
-      <div>
-        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Item Name (Pangalan ng Paninda)</label>
-        <input id="newItemName" required placeholder="e.g., Coke Mismo 295ml" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600" />
-      </div>
-
-      <div>
-        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Category</label>
-      <select id="newItemCat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-emerald-600">
-          <option value="Beverages (Softdrinks & Juice)">Beverages (Softdrinks & Juice)</option>
-          <option value="Coffee & Milk Sachets">Coffee & Milk Sachets</option>
-          <option value="Alcohol & Cigarettes">Alcohol & Cigarettes</option>
-          <option value="Canned Goods (De Lata)">Canned Goods (De Lata)</option>
-          <option value="Instant Noodles">Instant Noodles</option>
-          <option value="Snacks, Junk Food & Biscuits">Snacks, Junk Food & Biscuits</option>
-          <option value="Candies & Chocolates">Candies & Chocolates</option>
-          <option value="Condiments & Spices (Toyo, Suka, Mantika)">Condiments & Spices (Toyo, Suka, Mantika)</option>
-          <option value="Rice & Staples (Bigas, Itlog, Asukal)">Rice & Staples (Bigas, Itlog, Asukal)</option>
-          <option value="Frozen & Ice (Yelo, Ice Candy, Hotdog)">Frozen & Ice (Yelo, Ice Candy, Hotdog)</option>
-          <option value="Personal Care (Sabon, Shampoo, Toothpaste)">Personal Care (Sabon, Shampoo, Toothpaste)</option>
-          <option value="Laundry & Cleaning (Sabong Panlaba, Dishwashing)">Laundry & Cleaning (Sabong Panlaba, Dishwashing)</option>
-          <option value="Baby & Diapers">Baby & Diapers</option>
-          <option value="Medicine & First Aid (Biogesic, Band-Aid)">Medicine & First Aid (Biogesic, Band-Aid)</option>
-          <option value="School & Office Supplies">School & Office Supplies</option>
-          <option value="General / Others">General / Others</option>
-        </select>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Capital / Puhunan (₱)</label>
-          <input id="newItemCap" type="number" step="0.01" required placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600" />
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Selling Price / Benta (₱)</label>
-          <input id="newItemSell" type="number" step="0.01" required placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600" />
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Current Stock (Piraso)</label>
-          <input id="newItemStock" type="number" required placeholder="e.g., 12" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600" />
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Low-Stock Alert At</label>
-          <input id="newItemReorder" type="number" value="5" required placeholder="5" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600" />
-        </div>
-      </div>
-
-      <div class="flex gap-2 pt-2">
-        <button type="button" onclick="document.getElementById('addItemModal').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl bg-slate-100 font-bold text-sm text-slate-700">Cancel</button>
-        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Save Item</button>
-      </div>
-    </form>
-  </div>
-<!-- TAB 4: ME (ACCOUNT, SUBSCRIPTION, APPEARANCE & STORE SETTINGS) -->
+      <!-- TAB 4: ME (ACCOUNT, SUBSCRIPTION, APPEARANCE & STORE SETTINGS) -->
       <section id="secMe" class="hidden space-y-4">
         <!-- Profile Header Card -->
         <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
@@ -520,8 +427,8 @@
               <p class="text-sm font-bold text-slate-900 dark:text-white">Language (Wika)</p>
               <p class="text-[11px] text-slate-500">Taglish (Benta/Tubo) or English</p>
             </div>
-            <button onclick="toggleAppLang()" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-extrabold cursor-pointer">
-              Switch EN | TL
+            <button id="meLangBtn" onclick="toggleAppLang()" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-extrabold cursor-pointer">
+              Switch EN | TL (TL)
             </button>
           </div>
         </div>
@@ -540,9 +447,95 @@
           </div>
         </div>
       </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR (4 Tabs) -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
+      <div class="max-w-4xl mx-auto grid grid-cols-4 h-16">
+        <button id="navPos" onclick="switchMainTab('pos')" class="flex flex-col items-center justify-center gap-1 text-emerald-600 font-extrabold text-[11px] cursor-pointer">
+          <span class="text-lg">🏪</span>
+          <span data-i18n="navPos">POS & Paninda</span>
+        </button>
+        <button id="navUtang" onclick="switchMainTab('utang')" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-bold text-[11px] cursor-pointer">
+          <span class="text-lg">📒</span>
+          <span data-i18n="navUtang">Utang Listahan</span>
+        </button>
+        <button id="navExcel" onclick="switchMainTab('excel')" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-bold text-[11px] cursor-pointer">
+          <span class="text-lg">📊</span>
+          <span>Excel</span>
+        </button>
+        <button id="navMe" onclick="switchMainTab('me')" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-bold text-[11px] cursor-pointer">
+          <span class="text-lg">👤</span>
+          <span>Me</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ADD ITEM MODAL -->
+  <div id="addItemModal" onclick="if(event.target===this)this.classList.add('hidden')" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+    <form onsubmit="saveNewItem(event)" class="bg-white rounded-3xl max-w-md w-full p-6 space-y-3 text-slate-800">
+      <h3 class="font-extrabold text-lg text-slate-900">Add Paninda</h3>
+
+      <div>
+        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Item Name (Pangalan ng Paninda)</label>
+        <input id="newItemName" required placeholder="e.g., Coke Mismo 295ml" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600" />
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Category</label>
+        <select id="newItemCat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-emerald-600">
+          <option value="Beverages (Softdrinks & Juice)">Beverages (Softdrinks & Juice)</option>
+          <option value="Coffee & Milk Sachets">Coffee & Milk Sachets</option>
+          <option value="Alcohol & Cigarettes">Alcohol & Cigarettes</option>
+          <option value="Canned Goods (De Lata)">Canned Goods (De Lata)</option>
+          <option value="Instant Noodles">Instant Noodles</option>
+          <option value="Snacks, Junk Food & Biscuits">Snacks, Junk Food & Biscuits</option>
+          <option value="Candies & Chocolates">Candies & Chocolates</option>
+          <option value="Condiments & Spices (Toyo, Suka, Mantika)">Condiments & Spices (Toyo, Suka, Mantika)</option>
+          <option value="Rice & Staples (Bigas, Itlog, Asukal)">Rice & Staples (Bigas, Itlog, Asukal)</option>
+          <option value="Frozen & Ice (Yelo, Ice Candy, Hotdog)">Frozen & Ice (Yelo, Ice Candy, Hotdog)</option>
+          <option value="Personal Care (Sabon, Shampoo, Toothpaste)">Personal Care (Sabon, Shampoo, Toothpaste)</option>
+          <option value="Laundry & Cleaning (Sabong Panlaba, Dishwashing)">Laundry & Cleaning (Sabong Panlaba, Dishwashing)</option>
+          <option value="Baby & Diapers">Baby & Diapers</option>
+          <option value="Medicine & First Aid (Biogesic, Band-Aid)">Medicine & First Aid (Biogesic, Band-Aid)</option>
+          <option value="School & Office Supplies">School & Office Supplies</option>
+          <option value="General / Others">General / Others</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Capital / Puhunan (₱)</label>
+          <input id="newItemCap" type="number" step="0.01" required placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Selling Price / Benta (₱)</label>
+          <input id="newItemSell" type="number" step="0.01" required placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Current Stock (Piraso)</label>
+          <input id="newItemStock" type="number" required placeholder="e.g., 12" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Low-Stock Alert At</label>
+          <input id="newItemReorder" type="number" value="5" required placeholder="5" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-600" />
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button type="button" onclick="document.getElementById('addItemModal').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl bg-slate-100 font-bold text-sm text-slate-700 cursor-pointer">Cancel</button>
+        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer">Save Item</button>
+      </div>
+    </form>
+  </div>
+
   <!-- ADD UTANG MODAL -->
   <div id="addUtangModal" onclick="if(event.target===this)this.classList.add('hidden')" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
-    <form onsubmit="saveNewUtang(event)" class="bg-white rounded-3xl max-w-md w-full p-6 space-y-3">
+    <form onsubmit="saveNewUtang(event)" class="bg-white rounded-3xl max-w-md w-full p-6 space-y-3 text-slate-800">
       <h3 class="font-extrabold text-lg text-slate-900">Record New Utang</h3>
 
       <div>
@@ -561,15 +554,15 @@
       </div>
 
       <div class="flex gap-2 pt-2">
-        <button type="button" onclick="document.getElementById('addUtangModal').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl bg-slate-100 font-bold text-sm text-slate-700">Cancel</button>
-        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm">Save Utang</button>
+        <button type="button" onclick="document.getElementById('addUtangModal').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl bg-slate-100 font-bold text-sm text-slate-700 cursor-pointer">Cancel</button>
+        <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm cursor-pointer">Save Utang</button>
       </div>
     </form>
   </div>
 
   <!-- UPGRADE / PAYWALL MODAL -->
   <div id="upgradeModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 text-slate-800">
       <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase">TindahanPOS Pro</span>
       <h3 class="text-xl font-extrabold text-slate-900">Continue Unlimited Store Tracking</h3>
       <p class="text-sm text-slate-600">Subscribe for only <strong>₱149 / month</strong> via GCash or Maya to keep recording sales, inventory, and utang.</p>
@@ -580,127 +573,131 @@
         <p>3. Your account upgrades to Active within 15 minutes!</p>
       </div>
       <div class="flex gap-2">
-        <button onclick="exportToExcel()" class="flex-1 py-3 rounded-xl bg-slate-100 font-bold text-xs text-slate-700">Download Excel First</button>
-        <button id="closeUpgradeBtn" onclick="document.getElementById('upgradeModal').classList.add('hidden')" class="flex-1 py-3 rounded-xl bg-emerald-600 text-white font-bold text-xs">Close</button>
+        <button onclick="exportToExcel()" class="flex-1 py-3 rounded-xl bg-slate-100 font-bold text-xs text-slate-700 cursor-pointer">Download Excel First</button>
+        <button id="closeUpgradeBtn" onclick="document.getElementById('upgradeModal').classList.add('hidden')" class="flex-1 py-3 rounded-xl bg-emerald-600 text-white font-bold text-xs cursor-pointer">Close</button>
       </div>
     </div>
   </div>
 
   <script>
     // ==================== SUPABASE CONNECTION ====================
-const SUPABASE_URL = "https://sbzseafyetvwtnxepyri.supabase.co";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNienNlYWZ5ZXR2d3RueGVweXJpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTYzMjMsImV4cCI6MjExMTQ5MjMyM30.TXLlPnL4PUjCXAy_S8R863eqdVZAEir5GsbK3HhxDk8";
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const SUPABASE_URL = "https://sbzseafyetvwtnxepyri.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNienNlYWZ5ZXR2d3RueGVweXJpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTYzMjMsImV4cCI6MjExMTQ5MjMyM30.TXLlPnL4PUjCXAy_S8R863eqdVZAEir5GsbK3HhxDk8";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     async function signInWithFacebook() {
-    const { error } = await sb.auth.signInWithOAuth({
-      provider: 'facebook',
-      options: {
-        redirectTo: 'https://tindahan-pos-theta.vercel.app/'
-      }
-    });
-    if (error) alert(error.message);
-  }
-    function openHowItWorks() {
-    document.getElementById('howItWorksModal').classList.remove('hidden');
-  }
-  function closeHowItWorks() {
-    document.getElementById('howItWorksModal').classList.add('hidden');
-  }
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: 'facebook',
+        options: { redirectTo: 'https://tindahan-pos-theta.vercel.app/' }
+      });
+      if (error) alert(error.message);
+    }
+
+    function openHowItWorks() { document.getElementById('howItWorksModal').classList.remove('hidden'); }
+    function closeHowItWorks() { document.getElementById('howItWorksModal').classList.add('hidden'); }
+
+    // ==================== INTERACTIVE LANDING PREVIEW ====================
     let dSales = 420, dProfit = 105, dUtang = 85, dStock1 = 14, dStock2 = 32;
-  function switchDemoTab(tab) {
-    document.getElementById('demoViewPos').classList.toggle('hidden', tab !== 'pos');
-    document.getElementById('demoViewUtang').classList.toggle('hidden', tab !== 'utang');
-    document.getElementById('demoViewExcel').classList.toggle('hidden', tab !== 'excel');
-    document.getElementById('demoTabPos').className = tab === 'pos' ? 'py-1.5 rounded-lg bg-white text-emerald-700 shadow-2xs cursor-pointer' : 'py-1.5 rounded-lg text-slate-600 cursor-pointer';
-    document.getElementById('demoTabUtang').className = tab === 'utang' ? 'py-1.5 rounded-lg bg-white text-emerald-700 shadow-2xs cursor-pointer' : 'py-1.5 rounded-lg text-slate-600 cursor-pointer';
-    document.getElementById('demoTabExcel').className = tab === 'excel' ? 'py-1.5 rounded-lg bg-white text-emerald-700 shadow-2xs cursor-pointer' : 'py-1.5 rounded-lg text-slate-600 cursor-pointer';
-  }
-  function demoSell(item, price, profit) {
-    if (item === 1 && dStock1 > 0) { dStock1--; document.getElementById('demoStock1').textContent = dStock1; }
-    else if (item === 2 && dStock2 > 0) { dStock2--; document.getElementById('demoStock2').textContent = dStock2; }
-    else return;
-    dSales += price; dProfit += profit;
-    document.getElementById('demoSales').textContent = '₱' + dSales.toFixed(2);
-    document.getElementById('demoProfit').textContent = '₱' + dProfit.toFixed(2);
-  }
-  function demoSettleUtang() {
-    dUtang = 0;
-    document.getElementById('demoUtang').textContent = '₱0.00';
-    document.getElementById('demoUtangPaidBadge').classList.remove('hidden');
-    document.getElementById('demoSettleBtn').classList.add('hidden');
-  }
-  function resetDemoPreview() {
-    dSales = 420; dProfit = 105; dUtang = 85; dStock1 = 14; dStock2 = 32;
-    document.getElementById('demoSales').textContent = '₱420.00';
-    document.getElementById('demoProfit').textContent = '₱105.00';
-    document.getElementById('demoUtang').textContent = '₱85.00';
-    document.getElementById('demoStock1').textContent = '14';
-    document.getElementById('demoStock2').textContent = '32';
-    document.getElementById('demoUtangPaidBadge').classList.add('hidden');
-    document.getElementById('demoSettleBtn').classList.remove('hidden');
-  }
+    function switchDemoTab(tab) {
+      document.getElementById('demoViewPos').classList.toggle('hidden', tab !== 'pos');
+      document.getElementById('demoViewUtang').classList.toggle('hidden', tab !== 'utang');
+      document.getElementById('demoViewExcel').classList.toggle('hidden', tab !== 'excel');
+      document.getElementById('demoTabPos').className = tab === 'pos' ? 'py-1.5 rounded-lg bg-white text-emerald-700 shadow-2xs cursor-pointer' : 'py-1.5 rounded-lg text-slate-600 cursor-pointer';
+      document.getElementById('demoTabUtang').className = tab === 'utang' ? 'py-1.5 rounded-lg bg-white text-emerald-700 shadow-2xs cursor-pointer' : 'py-1.5 rounded-lg text-slate-600 cursor-pointer';
+      document.getElementById('demoTabExcel').className = tab === 'excel' ? 'py-1.5 rounded-lg bg-white text-emerald-700 shadow-2xs cursor-pointer' : 'py-1.5 rounded-lg text-slate-600 cursor-pointer';
+    }
+    function demoSell(item, price, profit) {
+      if (item === 1 && dStock1 > 0) { dStock1--; document.getElementById('demoStock1').textContent = dStock1; }
+      else if (item === 2 && dStock2 > 0) { dStock2--; document.getElementById('demoStock2').textContent = dStock2; }
+      else return;
+      dSales += price; dProfit += profit;
+      document.getElementById('demoSales').textContent = '₱' + dSales.toFixed(2);
+      document.getElementById('demoProfit').textContent = '₱' + dProfit.toFixed(2);
+    }
+    function demoSettleUtang() {
+      dUtang = 0;
+      document.getElementById('demoUtang').textContent = '₱0.00';
+      document.getElementById('demoUtangPaidBadge').classList.remove('hidden');
+      document.getElementById('demoSettleBtn').classList.add('hidden');
+    }
+    function resetDemoPreview() {
+      dSales = 420; dProfit = 105; dUtang = 85; dStock1 = 14; dStock2 = 32;
+      document.getElementById('demoSales').textContent = '₱420.00';
+      document.getElementById('demoProfit').textContent = '₱105.00';
+      document.getElementById('demoUtang').textContent = '₱85.00';
+      document.getElementById('demoStock1').textContent = '14';
+      document.getElementById('demoStock2').textContent = '32';
+      document.getElementById('demoUtangPaidBadge').classList.add('hidden');
+      document.getElementById('demoSettleBtn').classList.remove('hidden');
+    }
+
     // ==================== BILINGUAL DICTIONARY ====================
     const DICT = {
       en: {
-       hiwBtn: "? How It Works",
-hiwBadge: "How It Works",
-hiwTitle: "4 Simple Steps to Run Your Store",
-hiwSub: "Nothing to install. Works right on your phone or laptop browser.",
-hiwS1Title: "Sign Up Free for 7 Days",
-hiwS1Desc: "Log in with Facebook or email in seconds. Load 10 common sari-sari items automatically so you don't start from zero.",
-hiwS2Title: "1-Tap Sales & Restock",
-hiwS2Desc: "Tap -1 Sold every time a customer buys, or + Restock after grocery runs. Daily sales and profit update automatically.",
-hiwS3Title: "Track Customer Credit",
-hiwS3Desc: "Record customer names and utang amounts cleanly, and tap Mark Paid ✓ once settled—no more lost notebooks.",
-hiwS4Title: "1-Click Excel (.xlsx) Backup",
-hiwS4Desc: "Export a multi-tab Excel workbook of your inventory, profit, and credit list anytime with a single tap.",
-hiwCta: "Start Your 7-Day Free Trial →", 
-        signIn: "Sign In", startTrialShort: "Start Free Trial",
+        hiwBtnShort: "How It Works",
+        heroPill: "Smart Sari-Sari Store Companion",
+        hiwBadge: "How It Works",
+        hiwTitle: "4 Simple Steps to Run Your Store",
+        hiwSub: "Nothing to install. Works right on your phone or laptop browser.",
+        hiwS1Title: "Sign Up Free for 7 Days",
+        hiwS1Desc: "Log in with Facebook or email in seconds. Customize your store name, theme, and language anytime inside the Me tab.",
+        hiwS2Title: "1-Tap Sales & Restock",
+        hiwS2Desc: "Tap -1 Sold every time a customer buys, or +5 after grocery runs. Daily sales and profit update automatically.",
+        hiwS3Title: "Track Customer Credit",
+        hiwS3Desc: "Record customer names and utang amounts cleanly, and tap Mark Paid ✓ once settled—no more lost notebooks.",
+        hiwS4Title: "1-Click Excel (.xlsx) Backup",
+        hiwS4Desc: "Export a multi-tab Excel workbook of your inventory, profit, and credit list anytime with a single tap.",
+        hiwCta: "Start Your 7-Day Free Trial →",
+        signIn: "Sign In",
         heroSub: "Track every sachet sold, monitor profit automatically, manage credit without losing your notebook, and download your own Excel report anytime—all from your phone.",
-        ctaMain: "Start Your 7-Day Free Trial", planBadge: "All-In Store Plan", noCard: "No credit card needed",
-        for7Days: "for 7 days", thenPrice: "Then ₱149/month via GCash or Maya • Cancel anytime",
-        feat1: "Dedicated private cloud account for your store", feat2: "1-Tap Sales, Restock & automatic Profit calculator",
-        feat3: "Digital Credit List with partial/full settlement", feat4: "1-Click Multi-Tab Excel (.xlsx) Backup anytime",
-        feat5: "Customizable English / Taglish interface & store name",
+        ctaMain: "Start Your 7-Day Free Trial",
         upgradeBtn: "Upgrade ₱149/mo", kpiSales: "Today's Sales", kpiProfit: "Net Profit",
         kpiLow: "Low Stock", kpiUtang: "Unpaid Credit", addItemBtn: "+ Add Item",
         utangTitle: "Customer Credit List", addUtangBtn: "+ New Credit",
         excelTitle: "Dedicated Excel (.xlsx) Backup",
         excelDesc: "Download your store's complete multi-tab Excel workbook (Inventory, Sales & Profit, and Credit List).",
-        downloadExcelBtn: "📥 Download My Excel File (.xlsx)", settingsTitle: "Customize Your Store",
-        navPos: "POS & Items", navUtang: "Credit List", navExcel: "Excel & Settings",
-        soldBtn: "-1 Sold", restockBtn: "+ Restock", settleBtn: "Mark Paid ✓"
+        downloadExcelBtn: "📥 Download My Excel File (.xlsx)",
+        navPos: "POS & Items", navUtang: "Credit List",
+        soldBtn: "-1 Sold", settleBtn: "Mark Paid ✓",
+        bento1Title: "1-Tap Sales & Profit",
+        bento1Desc: "Stock deducts and net profit calculates automatically with every sachet or bottle sold.",
+        bento2Title: "Digital Utang List",
+        bento2Desc: "Never lose a credit notebook again. Settle customer balances with a single tap.",
+        bento3Title: "1-Click Excel Backup",
+        bento3Desc: "Export your complete multi-tab Excel (.xlsx) workbook of inventory, profit, and credit anytime."
       },
       tl: {
-       hiwBtn: "? Paano Gamitin",
-hiwBadge: "Paano Gamitin",
-hiwTitle: "4 Simpleng Hakbang para sa Tindahan Mo",
-hiwSub: "Walang kailangan i-install. Gumagana sa kahit anong phone o laptop.",
-hiwS1Title: "Mag-Sign Up (7 Days Libre)",
-hiwS1Desc: "Mag-login gamit ang Facebook o email. Pwede mong i-load agad ang 10 starter sari-sari items para hindi ka magsimula sa zero.",
-hiwS2Title: "1-Tap Benta & Restock",
-hiwS2Desc: "Pindutin lang ang -1 Benta tuwing may bumibili o + Restock pag nag-grocery. Automatic nang kinukuwenta ang benta at tubo.",
-hiwS3Title: "Ilista ang Utang",
-hiwS3Desc: "Itala ang pangalan at halaga ng utang ng suki. May 1-tap Bayad Na ✓ button para hindi na mawawala ang listahan.",
-hiwS4Title: "I-Download ang Excel (.xlsx)",
-hiwS4Desc: "Kahit kailan, i-click ang Download Excel para makuha ang kumpletong kopya ng inventory, benta, tubo, at utang.",
-hiwCta: "Subukan nang Libre (7 Days) →",
-        signIn: "Mag-Login", startTrialShort: "Libreng Trial",
+        hiwBtnShort: "Paano Gamitin?",
+        heroPill: "Smart Sari-Sari Store Companion",
+        hiwBadge: "Paano Gamitin",
+        hiwTitle: "4 Simpleng Hakbang para sa Tindahan Mo",
+        hiwSub: "Walang kailangan i-install. Gumagana sa kahit anong phone o laptop.",
+        hiwS1Title: "Mag-Sign Up (7 Days Libre)",
+        hiwS1Desc: "Mag-login gamit ang Facebook o email sa ilang segundo. Pwede mong i-customize ang pangalan ng tindahan sa Me tab.",
+        hiwS2Title: "1-Tap Benta & Restock",
+        hiwS2Desc: "Pindutin lang ang -1 Benta tuwing may bumibili o +5 pag nag-restock. Automatic nang kinukuwenta ang benta at tubo.",
+        hiwS3Title: "Ilista ang Utang",
+        hiwS3Desc: "Itala ang pangalan at halaga ng utang ng suki. May 1-tap Bayad Na ✓ button para hindi na mawawala ang listahan.",
+        hiwS4Title: "I-Download ang Excel (.xlsx)",
+        hiwS4Desc: "Kahit kailan, i-click ang Download Excel para makuha ang kumpletong kopya ng inventory, benta, tubo, at utang.",
+        hiwCta: "Subukan nang Libre (7 Days) →",
+        signIn: "Mag-Login",
         heroSub: "Track every sachet sold, monitor tubo automatically, manage utang without losing your notebook, and download your own Excel report anytime—all from your phone.",
-        ctaMain: "Subukan nang Libre (7-Day Free Trial)", planBadge: "All-In Store Plan", noCard: "Hindi kailangan ng credit card",
-        for7Days: "sa loob ng 7 araw", thenPrice: "₱149/month lang pagkatapos via GCash o Maya • Cancel anytime",
-        feat1: "Sariling private cloud account para sa tindahan mo", feat2: "1-Tap Benta, Restock at automatic Tubo calculator",
-        feat3: "Digital Utang Listahan na may mabilis na bayad button", feat4: "1-Click Multi-Tab Excel (.xlsx) Backup kahit kailan",
-        feat5: "Customizable Taglish / English interface at store name",
+        ctaMain: "Subukan nang Libre (7-Day Free Trial)",
         upgradeBtn: "Mag-Subscribe ₱149/mo", kpiSales: "Benta Ngayon", kpiProfit: "Tubo (Kita)",
         kpiLow: "Paubos Na", kpiUtang: "Kabuuang Utang", addItemBtn: "+ Paninda",
         utangTitle: "Utang Listahan", addUtangBtn: "+ Bagong Utang",
         excelTitle: "Dedicated Excel (.xlsx) Backup",
         excelDesc: "I-download ang kumpletong multi-tab Excel file ng tindahan mo (Inventory, Benta at Tubo, at Utang Listahan).",
-        downloadExcelBtn: "📥 I-download ang Excel File (.xlsx)", settingsTitle: "I-customize ang Tindahan",
-        navPos: "POS & Paninda", navUtang: "Utang Listahan", navExcel: "Excel & Settings",
-        soldBtn: "-1 Benta", restockBtn: "+ Restock", settleBtn: "Bayad Na ✓"
+        downloadExcelBtn: "📥 I-download ang Excel File (.xlsx)",
+        navPos: "POS & Paninda", navUtang: "Utang Listahan",
+        soldBtn: "-1 Benta", settleBtn: "Bayad Na ✓",
+        bento1Title: "1-Tap Benta & Tubo",
+        bento1Desc: "Automatic na nababawas ang stock at nakukuwenta ang kita mo sa bawat sachet o bote na mabenta.",
+        bento2Title: "Malinis na Utang Listahan",
+        bento2Desc: "Hindi na mawawala ang listahan ng suki. May isang pindot na Bayad Na ✓ button pag nagbayad.",
+        bento3Title: "1-Click Excel Backup",
+        bento3Desc: "I-download ang sarili mong multi-tab Excel (.xlsx) file ng inventory, tubo, at utang kahit kailan."
       }
     };
 
@@ -718,29 +715,35 @@ hiwCta: "Subukan nang Libre (7 Days) →",
         const key = el.getAttribute("data-i18n");
         if (t[key]) el.textContent = t[key];
       });
-      document.getElementById("appLangBtn").textContent = currentLang.toUpperCase();
+      const meLangBtn = document.getElementById("meLangBtn");
+      if (meLangBtn) meLangBtn.textContent = `Switch EN | TL (${currentLang.toUpperCase()})`;
     }
-function switchMainTab(tab) {
-  ["pos", "utang", "excel", "me"].forEach(t => {
-    const sec = document.getElementById("sec" + t.charAt(0).toUpperCase() + t.slice(1));
-    const nav = document.getElementById("nav" + t.charAt(0).toUpperCase() + t.slice(1));
-    if (sec) sec.classList.toggle("hidden", t !== tab);
-    if (nav) nav.className = t === tab
-      ? "flex flex-col items-center justify-center gap-1 text-emerald-600 font-extrabold text-[11px] cursor-pointer"
-      : "flex flex-col items-center justify-center gap-1 text-slate-500 font-bold text-[11px] cursor-pointer";
-  });
-}
 
-function toggleDarkMode() {
-  const isDark = document.documentElement.classList.toggle("dark");
-  localStorage.setItem("tindahan_theme", isDark ? "dark" : "light");
-  document.getElementById("themeToggleBtn").textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
-}
-if (localStorage.getItem("tindahan_theme") === "dark") {
-  document.documentElement.classList.add("dark");
-}
+    function switchMainTab(tab) {
+      ["pos", "utang", "excel", "me"].forEach(t => {
+        const sec = document.getElementById("sec" + t.charAt(0).toUpperCase() + t.slice(1));
+        const nav = document.getElementById("nav" + t.charAt(0).toUpperCase() + t.slice(1));
+        if (sec) sec.classList.toggle("hidden", t !== tab);
+        if (nav) nav.className = t === tab
+          ? "flex flex-col items-center justify-center gap-1 text-emerald-600 font-extrabold text-[11px] cursor-pointer"
+          : "flex flex-col items-center justify-center gap-1 text-slate-500 font-bold text-[11px] cursor-pointer";
+      });
+    }
 
-    
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("tindahan_theme", isDark ? "dark" : "light");
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) btn.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+    }
+    if (localStorage.getItem("tindahan_theme") === "dark") {
+      document.documentElement.classList.add("dark");
+      window.addEventListener("DOMContentLoaded", () => {
+        const btn = document.getElementById("themeToggleBtn");
+        if (btn) btn.textContent = "☀️ Light Mode";
+      });
+    }
+
     function toggleGlobalLang() {
       currentLang = currentLang === "tl" ? "en" : "tl";
       applyTranslations();
@@ -765,7 +768,7 @@ if (localStorage.getItem("tindahan_theme") === "dark") {
     }
     function closeAuthModal() { document.getElementById("authModal").classList.add("hidden"); }
 
-function switchAuthTab(mode) {
+    function switchAuthTab(mode) {
       authMode = mode;
       const isSignup = mode === "signup";
       document.getElementById("tabSignup").className = isSignup ? "flex-1 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white shadow-xs text-emerald-700 cursor-pointer" : "flex-1 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 cursor-pointer";
@@ -789,14 +792,15 @@ function switchAuthTab(mode) {
         });
         if (error) { errEl.textContent = error.message; errEl.classList.remove("hidden"); return; }
         closeAuthModal();
-        initSession(data.user);
+        if (data.user) initSession(data.user);
       } else {
         const { data, error } = await sb.auth.signInWithPassword({ email, password });
         if (error) { errEl.textContent = error.message; errEl.classList.remove("hidden"); return; }
         closeAuthModal();
-        initSession(data.user);
+        if (data.user) initSession(data.user);
       }
     }
+
     async function handleLogout() {
       await sb.auth.signOut();
       location.reload();
@@ -804,32 +808,44 @@ function switchAuthTab(mode) {
 
     // ==================== SESSION & TRIAL CHECK ====================
     async function initSession(user) {
-      if (document.getElementById("meEmailText")) document.getElementById("meEmailText").textContent = user.email || "Facebook Account";
-if (document.getElementById("meStoreTitle")) document.getElementById("meStoreTitle").textContent = profile.store_name || "My Sari-Sari Store";
       currentUser = user;
       document.getElementById("landingView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
 
       const { data: prof } = await sb.from("profiles").select("*").eq("id", user.id).single();
-      userProfile = prof || { store_name: "My Sari-Sari Store", language: "tl", subscription_status: "trialing", trial_ends_at: new Date(Date.now() + 7*86400000).toISOString() };
+      userProfile = prof || {
+        store_name: "My Sari-Sari Store",
+        language: "tl",
+        subscription_status: "trialing",
+        trial_ends_at: new Date(Date.now() + 7 * 86400000).toISOString()
+      };
 
+      const storeName = userProfile.store_name || "My Sari-Sari Store";
       currentLang = userProfile.language || "tl";
-      document.getElementById("headerStoreName").textContent = userProfile.store_name;
-      document.getElementById("editStoreNameInput").value = userProfile.store_name;
+
+      document.getElementById("headerStoreName").textContent = storeName;
+      document.getElementById("editStoreNameInput").value = storeName;
+      document.getElementById("meStoreTitle").textContent = storeName;
+      document.getElementById("meAvatar").textContent = storeName.charAt(0).toUpperCase();
+      document.getElementById("meEmailText").textContent = user.email || "Facebook Account";
+
       applyTranslations();
 
-      // Calculate 7-Day Free Trial remaining
       const msLeft = new Date(userProfile.trial_ends_at) - new Date();
       const daysLeft = Math.ceil(msLeft / (1000 * 60 * 60 * 24));
       if (userProfile.subscription_status === "active") {
         document.getElementById("trialBanner").className = "bg-emerald-50 border-b border-emerald-200 px-4 py-2 text-xs flex items-center justify-between max-w-4xl mx-auto";
         document.getElementById("trialText").textContent = "✅ TindahanPOS Pro Active";
+        document.getElementById("mePlanBadge").textContent = "Pro Active";
+        document.getElementById("meBillingStatus").innerHTML = "Your <strong>TindahanPOS Pro (₱149/mo)</strong> subscription is active. Thank you for supporting your store!";
         isTrialExpired = false;
       } else if (daysLeft > 0) {
         document.getElementById("trialText").textContent = `⏳ ${daysLeft} day(s) left in your 7-Day Free Trial`;
+        document.getElementById("mePlanBadge").textContent = `${daysLeft}d Trial Left`;
         isTrialExpired = false;
       } else {
         document.getElementById("trialText").textContent = "🔒 7-Day Free Trial Ended — Subscribe (₱149/mo) to continue";
+        document.getElementById("mePlanBadge").textContent = "Trial Ended";
         isTrialExpired = true;
         openUpgradeModal(true);
       }
@@ -873,7 +889,7 @@ if (document.getElementById("meStoreTitle")) document.getElementById("meStoreTit
       document.getElementById("kpiUtangVal").textContent = `₱${unpaid.toFixed(2)}`;
     }
 
-function renderItems() {
+    function renderItems() {
       const q = document.getElementById("searchInput").value.toLowerCase();
       const cat = document.getElementById("catFilter")?.value || "ALL";
       const t = DICT[currentLang];
@@ -891,29 +907,30 @@ function renderItems() {
         const tubo = Number(i.selling_price) - Number(i.capital_price);
         const isLow = Number(i.stock) <= Number(i.reorder_level);
         return `
-          <div class="bg-white p-3.5 sm:p-4 rounded-2xl border ${isLow ? 'border-amber-300' : 'border-slate-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="bg-white dark:bg-slate-900 p-3.5 sm:p-4 rounded-2xl border ${isLow ? 'border-amber-300' : 'border-slate-200 dark:border-slate-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="min-w-0 flex-1">
               <div class="flex items-start sm:items-center justify-between sm:justify-start gap-2 flex-wrap">
-                <p class="font-bold text-sm sm:text-base text-slate-900 break-words">${i.name}</p>
+                <p class="font-bold text-sm sm:text-base text-slate-900 dark:text-white break-words">${i.name}</p>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold">${i.category || 'General'}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold">${i.category || 'General'}</span>
                   ${isLow ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold">Low</span>' : ''}
                 </div>
               </div>
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 mt-1.5 tabular">
-                <span class="font-bold text-slate-800">₱${Number(i.selling_price).toFixed(2)}</span>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mt-1.5 tabular">
+                <span class="font-bold text-slate-800 dark:text-slate-200">₱${Number(i.selling_price).toFixed(2)}</span>
                 <span class="text-emerald-600 font-semibold">Tubo: ₱${tubo.toFixed(2)}</span>
-                <span>Stock: <strong class="${isLow ? 'text-amber-600' : 'text-slate-800'}">${i.stock}</strong></span>
+                <span>Stock: <strong class="${isLow ? 'text-amber-600' : 'text-slate-800 dark:text-slate-200'}">${i.stock}</strong></span>
                 <span>Sold: <strong>${i.sold_today}</strong></span>
               </div>
             </div>
-            <div class="grid grid-cols-3 sm:flex items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+            <div class="grid grid-cols-3 sm:flex items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800">
               <button onclick="sellOne('${i.id}', ${i.stock}, ${i.sold_today})" ${i.stock <= 0 ? 'disabled' : ''} class="col-span-2 sm:w-auto px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 text-white text-xs font-extrabold cursor-pointer">${t.soldBtn}</button>
-              <button onclick="restockItem('${i.id}', ${i.stock})" class="col-span-1 sm:w-auto px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">+5</button>
+              <button onclick="restockItem('${i.id}', ${i.stock})" class="col-span-1 sm:w-auto px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer">+5</button>
             </div>
           </div>`;
       }).join("") || `<p class="text-center text-sm text-slate-400 py-8">No items found.</p>`;
     }
+
     async function sellOne(id, stock, soldToday) {
       if (!guardWriteAction() || stock <= 0) return;
       await sb.from("items").update({ stock: stock - 1, sold_today: soldToday + 1 }).eq("id", id);
@@ -928,7 +945,7 @@ function renderItems() {
 
     function openAddItemModal() { if (guardWriteAction()) document.getElementById("addItemModal").classList.remove("hidden"); }
 
-   async function saveNewItem(e) {
+    async function saveNewItem(e) {
       e.preventDefault();
       if (!guardWriteAction()) return;
       const btn = e.target.querySelector('button[type="submit"]');
@@ -938,7 +955,7 @@ function renderItems() {
       const { error } = await sb.from("items").insert({
         user_id: currentUser.id,
         name: document.getElementById("newItemName").value.trim(),
-        category: document.getElementById("newItemCat").value.trim() || "General",
+        category: document.getElementById("newItemCat").value.trim() || "General / Others",
         capital_price: parseFloat(document.getElementById("newItemCap").value) || 0,
         selling_price: parseFloat(document.getElementById("newItemSell").value) || 0,
         stock: parseInt(document.getElementById("newItemStock").value, 10) || 0,
@@ -960,14 +977,14 @@ function renderItems() {
     }
 
     // ==================== UTANG OPERATIONS ====================
-function renderUtang() {
+    function renderUtang() {
       const t = DICT[currentLang];
       const list = document.getElementById("utangList");
       list.innerHTML = utangData.map(u => `
-        <div class="bg-white p-3.5 sm:p-4 rounded-2xl border ${u.is_paid ? 'border-slate-100 opacity-60' : 'border-slate-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="bg-white dark:bg-slate-900 p-3.5 sm:p-4 rounded-2xl border ${u.is_paid ? 'border-slate-100 dark:border-slate-800 opacity-60' : 'border-slate-200 dark:border-slate-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="min-w-0">
             <div class="flex items-center justify-between sm:justify-start gap-2">
-              <p class="font-bold text-sm sm:text-base text-slate-900">${u.customer_name} ${u.is_paid ? '<span class="text-xs text-emerald-600">(PAID)</span>' : ''}</p>
+              <p class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${u.customer_name} ${u.is_paid ? '<span class="text-xs text-emerald-600">(PAID)</span>' : ''}</p>
               <strong class="sm:hidden text-sm text-red-600 tabular">₱${Number(u.amount).toFixed(2)}</strong>
             </div>
             <p class="text-xs text-slate-500 mt-0.5">${u.notes || 'Store credit'} <span class="hidden sm:inline">• <strong class="text-red-600 tabular">₱${Number(u.amount).toFixed(2)}</strong></span></p>
@@ -976,6 +993,7 @@ function renderUtang() {
         </div>
       `).join("") || `<p class="text-center text-sm text-slate-400 py-8">No utang records yet.</p>`;
     }
+
     function openAddUtangModal() { if (guardWriteAction()) document.getElementById("addUtangModal").classList.remove("hidden"); }
 
     async function saveNewUtang(e) {
@@ -1004,7 +1022,8 @@ function renderUtang() {
       document.getElementById("addUtangModal").classList.add("hidden");
       await loadStoreData();
     }
-async function settleUtang(id) {
+
+    async function settleUtang(id) {
       if (!guardWriteAction()) return;
       const { error } = await sb.from("utang").update({ is_paid: true }).eq("id", id);
       if (error) {
@@ -1013,6 +1032,7 @@ async function settleUtang(id) {
       }
       await loadStoreData();
     }
+
     // ==================== DEDICATED MULTI-TAB EXCEL EXPORT ====================
     function exportToExcel() {
       const wb = XLSX.utils.book_new();
@@ -1046,6 +1066,8 @@ async function settleUtang(id) {
       await sb.from("profiles").update({ store_name: newName }).eq("id", currentUser.id);
       userProfile.store_name = newName;
       document.getElementById("headerStoreName").textContent = newName;
+      document.getElementById("meStoreTitle").textContent = newName;
+      document.getElementById("meAvatar").textContent = newName.charAt(0).toUpperCase();
       alert("Store name updated!");
     }
 
@@ -1057,17 +1079,8 @@ async function settleUtang(id) {
       await loadStoreData();
     }
 
-    function filterLowStock() { onlyLowStock = true; switchAppTab("pos"); document.getElementById("lowStockFilterNotice").classList.remove("hidden"); renderItems(); }
+    function filterLowStock() { onlyLowStock = true; switchMainTab("pos"); document.getElementById("lowStockFilterNotice").classList.remove("hidden"); renderItems(); }
     function clearLowStockFilter() { onlyLowStock = false; document.getElementById("lowStockFilterNotice").classList.add("hidden"); renderItems(); }
-
-    function switchAppTab(tab) {
-      document.getElementById("secPos").classList.toggle("hidden", tab !== "pos");
-      document.getElementById("secUtang").classList.toggle("hidden", tab !== "utang");
-      document.getElementById("secExcel").classList.toggle("hidden", tab !== "excel");
-      document.getElementById("navPos").className = tab === "pos" ? "flex flex-col items-center justify-center text-emerald-600 font-extrabold text-xs gap-1" : "flex flex-col items-center justify-center text-slate-500 font-bold text-xs gap-1";
-      document.getElementById("navUtang").className = tab === "utang" ? "flex flex-col items-center justify-center text-emerald-600 font-extrabold text-xs gap-1" : "flex flex-col items-center justify-center text-slate-500 font-bold text-xs gap-1";
-      document.getElementById("navExcel").className = tab === "excel" ? "flex flex-col items-center justify-center text-emerald-600 font-extrabold text-xs gap-1" : "flex flex-col items-center justify-center text-slate-500 font-bold text-xs gap-1";
-    }
 
     // Check existing login on page load
     sb.auth.getSession().then(({ data }) => {
