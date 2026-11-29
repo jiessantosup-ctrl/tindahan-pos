@@ -717,15 +717,7 @@ hiwCta: "Subukan nang Libre (7 Days) →",
         notes: document.getElementById("newUtangNotes").value.trim(),
         amount: parseFloat(document.getElementById("newUtangAmount").value) || 0
       });
-async function settleUtang(id) {
-      if (!guardWriteAction()) return;
-      const { error } = await sb.from("utang").update({ is_paid: true }).eq("id", id);
-      if (error) {
-        alert("Error updating utang: " + error.message);
-        return;
-      }
-      await loadStoreData();
-    }
+
       btn.disabled = false;
       btn.textContent = "Save Utang";
 
@@ -738,7 +730,15 @@ async function settleUtang(id) {
       document.getElementById("addUtangModal").classList.add("hidden");
       await loadStoreData();
     }
-
+async function settleUtang(id) {
+      if (!guardWriteAction()) return;
+      const { error } = await sb.from("utang").update({ is_paid: true }).eq("id", id);
+      if (error) {
+        alert("Error updating utang: " + error.message);
+        return;
+      }
+      await loadStoreData();
+    }
     // ==================== DEDICATED MULTI-TAB EXCEL EXPORT ====================
     function exportToExcel() {
       const wb = XLSX.utils.book_new();
