@@ -4,8 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TindahanPOS — Sari-Sari Store POS, Inventory & Utang SaaS</title>
-  <script>tailwind.config = { darkMode: 'class' }</script>
-  <script src="https://cdn.tailwindcss.com"></script>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class'
+  }
+</script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -730,19 +735,21 @@
       });
     }
 
-    function toggleDarkMode() {
-      const isDark = document.documentElement.classList.toggle("dark");
-      localStorage.setItem("tindahan_theme", isDark ? "dark" : "light");
-      const btn = document.getElementById("themeToggleBtn");
-      if (btn) btn.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
-    }
-    if (localStorage.getItem("tindahan_theme") === "dark") {
-      document.documentElement.classList.add("dark");
-      window.addEventListener("DOMContentLoaded", () => {
-        const btn = document.getElementById("themeToggleBtn");
-        if (btn) btn.textContent = "☀️ Light Mode";
-      });
-    }
+   function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.classList.toggle("dark", isDark);
+  localStorage.setItem("tindahan_theme", isDark ? "dark" : "light");
+  const btn = document.getElementById("themeToggleBtn");
+  if (btn) btn.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+}
+
+function toggleDarkMode() {
+  const isCurrentlyDark = document.documentElement.classList.contains("dark");
+  applyTheme(isCurrentlyDark ? "light" : "dark");
+}
+
+// Apply saved theme immediately on load
+applyTheme(localStorage.getItem("tindahan_theme") || "light");
 
     function toggleGlobalLang() {
       currentLang = currentLang === "tl" ? "en" : "tl";
