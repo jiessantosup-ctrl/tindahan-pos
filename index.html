@@ -24,6 +24,9 @@
           <span class="font-extrabold text-lg tracking-tight text-slate-900">TindahanPOS</span>
         </div>
         <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="openHowItWorks()" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer flex items-center gap-1.5" data-i18n="hiwBtn">
+  <span>?</span> How It Works
+</button>
           <button onclick="toggleGlobalLang()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50" id="landingLangBtn">EN | TL</button>
           <button onclick="openAuthModal('login')" class="px-3 py-2 text-sm font-semibold text-slate-700 hover:text-emerald-700" data-i18n="signIn">Sign In</button>
           <button onclick="openAuthModal('signup')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm" data-i18n="startTrialShort">Start Free Trial</button>
@@ -65,44 +68,54 @@
     </main>
   </div>
 
-  <!-- ================= HOW IT WORKS SECTION ================= -->
-<section id="howItWorks" class="max-w-5xl mx-auto px-4 py-12">
-  <div class="text-center mb-8">
+<!-- ================= HOW IT WORKS MODAL ================= -->
+<div id="howItWorksModal" onclick="if(event.target===this)closeHowItWorks()" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+    <button onclick="closeHowItWorks()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold hover:bg-slate-200 cursor-pointer">✕</button>
+
     <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2" data-i18n="hiwBadge">Paano Gamitin</span>
-    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="hiwTitle">4 Simpleng Hakbang para Mas Organized ang Tindahan Mo</h2>
-    <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl mx-auto" data-i18n="hiwSub">Walang kailangan i-install. Gumagana sa kahit anong cellphone, tablet, o computer.</p>
+    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-1" data-i18n="hiwTitle">4 Simpleng Hakbang para sa Tindahan Mo</h2>
+    <p class="text-slate-500 text-xs sm:text-sm mb-5" data-i18n="hiwSub">Walang kailangan i-install. Gumagana sa kahit anong phone o laptop.</p>
+
+    <div class="space-y-3">
+      <div class="flex gap-3 items-start bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+        <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">1</div>
+        <div>
+          <h3 class="font-bold text-slate-900 text-sm" data-i18n="hiwS1Title">Mag-Sign Up (7 Days Libre)</h3>
+          <p class="text-slate-600 text-xs leading-relaxed mt-0.5" data-i18n="hiwS1Desc">Mag-login gamit ang Facebook o email. Pwede mong i-load agad ang 10 starter sari-sari items para hindi ka magsimula sa zero.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-3 items-start bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+        <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">2</div>
+        <div>
+          <h3 class="font-bold text-slate-900 text-sm" data-i18n="hiwS2Title">1-Tap Benta & Restock</h3>
+          <p class="text-slate-600 text-xs leading-relaxed mt-0.5" data-i18n="hiwS2Desc">Pindutin lang ang <strong>-1 Benta</strong> tuwing may bumibili o <strong>+ Restock</strong> pag nag-grocery. Automatic nang kinukuwenta ang benta at tubo.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-3 items-start bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+        <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">3</div>
+        <div>
+          <h3 class="font-bold text-slate-900 text-sm" data-i18n="hiwS3Title">Ilista ang Utang</h3>
+          <p class="text-slate-600 text-xs leading-relaxed mt-0.5" data-i18n="hiwS3Desc">Itala ang pangalan at halaga ng utang ng suki. May 1-tap <strong>Bayad Na ✓</strong> button para hindi na mawawala ang listahan.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-3 items-start bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+        <div class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">4</div>
+        <div>
+          <h3 class="font-bold text-slate-900 text-sm" data-i18n="hiwS4Title">I-Download ang Excel (.xlsx)</h3>
+          <p class="text-slate-600 text-xs leading-relaxed mt-0.5" data-i18n="hiwS4Desc">Kahit kailan, i-click ang <strong>Download Excel</strong> para makuha ang kumpletong kopya ng inventory, benta, tubo, at utang.</p>
+        </div>
+      </div>
+    </div>
+
+    <button onclick="closeHowItWorks(); openAuthModal('signup');" class="mt-6 w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer shadow-sm" data-i18n="hiwCta">
+      Subukan nang Libre (7 Days) →
+    </button>
   </div>
-
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-    <!-- Step 1 -->
-    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-      <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center mb-3">1</div>
-      <h3 class="font-bold text-slate-900 text-base mb-1" data-i18n="hiwS1Title">Mag-Sign Up (7 Days Libre)</h3>
-      <p class="text-slate-600 text-sm leading-relaxed" data-i18n="hiwS1Desc">Mag-login gamit ang Facebook o email. Pwede mong i-load agad ang 10 starter sari-sari items para hindi ka na magsimula sa zero.</p>
-    </div>
-
-    <!-- Step 2 -->
-    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-      <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center mb-3">2</div>
-      <h3 class="font-bold text-slate-900 text-base mb-1" data-i18n="hiwS2Title">1-Tap Benta & Restock</h3>
-      <p class="text-slate-600 text-sm leading-relaxed" data-i18n="hiwS2Desc">Pindutin lang ang <strong>-1 Benta</strong> tuwing may bumibili o <strong>+ Restock</strong> pag nag-grocery. Automatic nang kinukuwenta ang benta at tubo mo.</p>
-    </div>
-
-    <!-- Step 3 -->
-    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-      <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center mb-3">3</div>
-      <h3 class="font-bold text-slate-900 text-base mb-1" data-i18n="hiwS3Title">Ilista ang Utang</h3>
-      <p class="text-slate-600 text-sm leading-relaxed" data-i18n="hiwS3Desc">Itala ang pangalan at halaga ng utang ng suki. May 1-tap <strong>Bayad Na ✓</strong> button para hindi na mawawala ang listahan.</p>
-    </div>
-
-    <!-- Step 4 -->
-    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-      <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center mb-3">4</div>
-      <h3 class="font-bold text-slate-900 text-base mb-1" data-i18n="hiwS4Title">I-Download ang Excel (.xlsx)</h3>
-      <p class="text-slate-600 text-sm leading-relaxed" data-i18n="hiwS4Desc">Kahit kailan, i-click ang <strong>Download Excel</strong> para makuha ang kumpletong kopya ng inventory, benta, tubo, at utang sa cellphone mo.</p>
-    </div>
-  </div>
-</section>
+</div>
   <!-- ==================== 2. AUTH MODAL (SIGNUP / LOGIN) ==================== -->
   <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
@@ -329,20 +342,28 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     });
     if (error) alert(error.message);
   }
+    function openHowItWorks() {
+    document.getElementById('howItWorksModal').classList.remove('hidden');
+  }
+  function closeHowItWorks() {
+    document.getElementById('howItWorksModal').classList.add('hidden');
+  }
     // ==================== BILINGUAL DICTIONARY ====================
     const DICT = {
       en: {
-        hiwBadge: "How It Works",
-hiwTitle: "4 Simple Steps to Run a Smarter Sari-Sari Store",
-hiwSub: "Nothing to install. Works right on your phone, tablet, or laptop browser.",
+       hiwBtn: "? How It Works",
+hiwBadge: "How It Works",
+hiwTitle: "4 Simple Steps to Run Your Store",
+hiwSub: "Nothing to install. Works right on your phone or laptop browser.",
 hiwS1Title: "Sign Up Free for 7 Days",
-hiwS1Desc: "Log in with Facebook or email in seconds. Load 10 common sari-sari items automatically so you can start right away.",
+hiwS1Desc: "Log in with Facebook or email in seconds. Load 10 common sari-sari items automatically so you don't start from zero.",
 hiwS2Title: "1-Tap Sales & Restock",
-hiwS2Desc: "Tap -1 Sold every time a customer buys, or + Restock after grocery runs. Daily sales and net profit update automatically.",
+hiwS2Desc: "Tap -1 Sold every time a customer buys, or + Restock after grocery runs. Daily sales and profit update automatically.",
 hiwS3Title: "Track Customer Credit",
 hiwS3Desc: "Record customer names and utang amounts cleanly, and tap Mark Paid ✓ once settled—no more lost notebooks.",
 hiwS4Title: "1-Click Excel (.xlsx) Backup",
-hiwS4Desc: "Export a clean multi-tab Excel workbook of your inventory, profit, and credit list anytime with a single tap.",
+hiwS4Desc: "Export a multi-tab Excel workbook of your inventory, profit, and credit list anytime with a single tap.",
+hiwCta: "Start Your 7-Day Free Trial →", 
         signIn: "Sign In", startTrialShort: "Start Free Trial",
         heroSub: "Track every sachet sold, monitor profit automatically, manage credit without losing your notebook, and download your own Excel report anytime—all from your phone.",
         ctaMain: "Start Your 7-Day Free Trial", planBadge: "All-In Store Plan", noCard: "No credit card needed",
@@ -360,17 +381,19 @@ hiwS4Desc: "Export a clean multi-tab Excel workbook of your inventory, profit, a
         soldBtn: "-1 Sold", restockBtn: "+ Restock", settleBtn: "Mark Paid ✓"
       },
       tl: {
-        hiwBadge: "Paano Gamitin",
-hiwTitle: "4 Simpleng Hakbang para Mas Organized ang Tindahan Mo",
-hiwSub: "Walang kailangan i-install. Gumagana sa kahit anong cellphone, tablet, o computer.",
+       hiwBtn: "? Paano Gamitin",
+hiwBadge: "Paano Gamitin",
+hiwTitle: "4 Simpleng Hakbang para sa Tindahan Mo",
+hiwSub: "Walang kailangan i-install. Gumagana sa kahit anong phone o laptop.",
 hiwS1Title: "Mag-Sign Up (7 Days Libre)",
-hiwS1Desc: "Mag-login gamit ang Facebook o email. Pwede mong i-load agad ang 10 starter sari-sari items para hindi ka na magsimula sa zero.",
+hiwS1Desc: "Mag-login gamit ang Facebook o email. Pwede mong i-load agad ang 10 starter sari-sari items para hindi ka magsimula sa zero.",
 hiwS2Title: "1-Tap Benta & Restock",
-hiwS2Desc: "Pindutin lang ang -1 Benta tuwing may bumibili o + Restock pag nag-grocery. Automatic nang kinukuwenta ang benta at tubo mo.",
+hiwS2Desc: "Pindutin lang ang -1 Benta tuwing may bumibili o + Restock pag nag-grocery. Automatic nang kinukuwenta ang benta at tubo.",
 hiwS3Title: "Ilista ang Utang",
 hiwS3Desc: "Itala ang pangalan at halaga ng utang ng suki. May 1-tap Bayad Na ✓ button para hindi na mawawala ang listahan.",
 hiwS4Title: "I-Download ang Excel (.xlsx)",
-hiwS4Desc: "Kahit kailan, i-click ang Download Excel para makuha ang kumpletong kopya ng inventory, benta, tubo, at utang sa cellphone mo.",
+hiwS4Desc: "Kahit kailan, i-click ang Download Excel para makuha ang kumpletong kopya ng inventory, benta, tubo, at utang.",
+hiwCta: "Subukan nang Libre (7 Days) →",
         signIn: "Mag-Login", startTrialShort: "Libreng Trial",
         heroSub: "Track every sachet sold, monitor tubo automatically, manage utang without losing your notebook, and download your own Excel report anytime—all from your phone.",
         ctaMain: "Subukan nang Libre (7-Day Free Trial)", planBadge: "All-In Store Plan", noCard: "Hindi kailangan ng credit card",
