@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TindahanPOS — Sari-Sari Store POS, Inventory & Utang SaaS</title>
+  <script>tailwind.config = { darkMode: 'class' }</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -362,8 +363,7 @@
         <div id="utangList" class="space-y-2.5"></div>
       </section>
 
-<div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
-          <h2 class="text-base font-extrabold text-slate-900" data-i18n="settingsTitle">Customize Your Store</h2>
+
           <div>
             <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Store Name (Pangalan ng Tindahan)</label>
             <div class="flex gap-2">
@@ -380,22 +380,27 @@
             <button onclick="resetDailySales()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 cursor-pointer">Reset Today</button>
           </div>
         </div>
-    <!-- Bottom Navigation -->
-    <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30">
-      <div class="max-w-4xl mx-auto grid grid-cols-3 h-16">
-        <button onclick="switchAppTab('pos')" id="navPos" class="flex flex-col items-center justify-center text-emerald-600 font-extrabold text-xs gap-1">
-          <span class="text-lg">🏪</span><span data-i18n="navPos">POS & Paninda</span>
+<!-- BOTTOM NAVIGATION BAR (4 Tabs) -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
+      <div class="max-w-5xl mx-auto grid grid-cols-4 h-16">
+        <button id="navPos" onclick="switchMainTab('pos')" class="flex flex-col items-center justify-center gap-1 text-emerald-600 font-extrabold text-[11px] cursor-pointer">
+          <span class="text-lg">🏪</span>
+          <span data-i18n="tabPos">POS & Paninda</span>
         </button>
-        <button onclick="switchAppTab('utang')" id="navUtang" class="flex flex-col items-center justify-center text-slate-500 font-bold text-xs gap-1">
-          <span class="text-lg">📒</span><span data-i18n="navUtang">Utang</span>
+        <button id="navUtang" onclick="switchMainTab('utang')" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-bold text-[11px] cursor-pointer">
+          <span class="text-lg">📒</span>
+          <span data-i18n="tabUtang">Utang Listahan</span>
         </button>
-        <button onclick="switchAppTab('excel')" id="navExcel" class="flex flex-col items-center justify-center text-slate-500 font-bold text-xs gap-1">
-          <span class="text-lg">📊</span><span data-i18n="navExcel">Excel & Settings</span>
+        <button id="navExcel" onclick="switchMainTab('excel')" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-bold text-[11px] cursor-pointer">
+          <span class="text-lg">📊</span>
+          <span>Excel</span>
+        </button>
+        <button id="navMe" onclick="switchMainTab('me')" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-bold text-[11px] cursor-pointer">
+          <span class="text-lg">👤</span>
+          <span>Me</span>
         </button>
       </div>
     </nav>
-  </div>
-
   <!-- ADD ITEM MODAL -->
   <div id="addItemModal" onclick="if(event.target===this)this.classList.add('hidden')" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
     <form onsubmit="saveNewItem(event)" class="bg-white rounded-3xl max-w-md w-full p-6 space-y-3">
@@ -456,7 +461,85 @@
       </div>
     </form>
   </div>
+<!-- TAB 4: ME (ACCOUNT, SUBSCRIPTION, APPEARANCE & STORE SETTINGS) -->
+      <section id="secMe" class="hidden space-y-4">
+        <!-- Profile Header Card -->
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="meAvatar" class="w-12 h-12 rounded-2xl bg-emerald-600 text-white font-extrabold text-lg flex items-center justify-center shrink-0">T</div>
+            <div class="min-w-0">
+              <h2 id="meStoreTitle" class="text-base font-extrabold text-slate-900 dark:text-white truncate">My Sari-Sari Store</h2>
+              <p id="meEmailText" class="text-xs text-slate-500 truncate">owner@email.com</p>
+            </div>
+          </div>
+          <span id="mePlanBadge" class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-extrabold shrink-0">7-Day Trial</span>
+        </div>
 
+        <!-- Store Customization -->
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-3">
+          <h3 class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Store Profile</h3>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Store Name (Pangalan ng Tindahan)</label>
+            <div class="flex gap-2">
+              <input id="editStoreNameInput" type="text" placeholder="e.g., Ate Joy's Sari-Sari Store" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white text-sm" />
+              <button onclick="saveStoreSettings()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">Save</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subscription & Billing -->
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Subscription & Billing</h3>
+            <span class="text-xs font-extrabold text-emerald-600">₱149 / month</span>
+          </div>
+          <p id="meBillingStatus" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            You are currently on your <strong>7-Day Free Trial</strong>. Upgrade anytime via GCash, Maya, or Card to keep uninterrupted access.
+          </p>
+          <button onclick="openUpgradeModal()" class="w-full py-3 rounded-xl bg-slate-900 dark:bg-emerald-600 hover:opacity-95 text-white text-xs font-extrabold cursor-pointer">
+            Manage Subscription / Mag-Subscribe
+          </button>
+        </div>
+
+        <!-- Preferences: Language & Dark/Light Mode -->
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-3">
+          <h3 class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Preferences</h3>
+
+          <div class="flex items-center justify-between py-1">
+            <div>
+              <p class="text-sm font-bold text-slate-900 dark:text-white">Theme Mode</p>
+              <p class="text-[11px] text-slate-500">Switch between Light and Dark appearance</p>
+            </div>
+            <button id="themeToggleBtn" onclick="toggleDarkMode()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-extrabold cursor-pointer">
+              🌙 Dark Mode
+            </button>
+          </div>
+
+          <div class="border-t border-slate-100 dark:border-slate-800 pt-3 flex items-center justify-between">
+            <div>
+              <p class="text-sm font-bold text-slate-900 dark:text-white">Language (Wika)</p>
+              <p class="text-[11px] text-slate-500">Taglish (Benta/Tubo) or English</p>
+            </div>
+            <button onclick="toggleAppLang()" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-extrabold cursor-pointer">
+              Switch EN | TL
+            </button>
+          </div>
+        </div>
+
+        <!-- Store Operations & Sign Out -->
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl border border-slate-200 dark:border-slate-800 space-y-3">
+          <h3 class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Store Controls</h3>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Reset Today's Sold Counter (New Day)</span>
+            <button onclick="resetDailySales()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer">Reset Today</button>
+          </div>
+          <div class="border-t border-slate-100 dark:border-slate-800 pt-3">
+            <button onclick="handleLogout()" class="w-full py-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-extrabold cursor-pointer">
+              Sign Out (Mag-Logout)
+            </button>
+          </div>
+        </div>
+      </section>
   <!-- ADD UTANG MODAL -->
   <div id="addUtangModal" onclick="if(event.target===this)this.classList.add('hidden')" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
     <form onsubmit="saveNewUtang(event)" class="bg-white rounded-3xl max-w-md w-full p-6 space-y-3">
@@ -637,7 +720,27 @@ hiwCta: "Subukan nang Libre (7 Days) →",
       });
       document.getElementById("appLangBtn").textContent = currentLang.toUpperCase();
     }
+function switchMainTab(tab) {
+  ["pos", "utang", "excel", "me"].forEach(t => {
+    const sec = document.getElementById("sec" + t.charAt(0).toUpperCase() + t.slice(1));
+    const nav = document.getElementById("nav" + t.charAt(0).toUpperCase() + t.slice(1));
+    if (sec) sec.classList.toggle("hidden", t !== tab);
+    if (nav) nav.className = t === tab
+      ? "flex flex-col items-center justify-center gap-1 text-emerald-600 font-extrabold text-[11px] cursor-pointer"
+      : "flex flex-col items-center justify-center gap-1 text-slate-500 font-bold text-[11px] cursor-pointer";
+  });
+}
 
+function toggleDarkMode() {
+  const isDark = document.documentElement.classList.toggle("dark");
+  localStorage.setItem("tindahan_theme", isDark ? "dark" : "light");
+  document.getElementById("themeToggleBtn").textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+}
+if (localStorage.getItem("tindahan_theme") === "dark") {
+  document.documentElement.classList.add("dark");
+}
+
+    
     function toggleGlobalLang() {
       currentLang = currentLang === "tl" ? "en" : "tl";
       applyTranslations();
@@ -701,6 +804,8 @@ function switchAuthTab(mode) {
 
     // ==================== SESSION & TRIAL CHECK ====================
     async function initSession(user) {
+      if (document.getElementById("meEmailText")) document.getElementById("meEmailText").textContent = user.email || "Facebook Account";
+if (document.getElementById("meStoreTitle")) document.getElementById("meStoreTitle").textContent = profile.store_name || "My Sari-Sari Store";
       currentUser = user;
       document.getElementById("landingView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
