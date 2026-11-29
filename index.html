@@ -73,7 +73,12 @@
         <button id="tabSignup" onclick="switchAuthTab('signup')" class="flex-1 py-2 rounded-lg text-sm font-bold bg-white shadow-xs text-emerald-700">Create Account</button>
         <button id="tabLogin" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg text-sm font-bold text-slate-600">Sign In</button>
       </div>
-
+      
+<button type="button" onclick="signInWithFacebook()" style="width:100%;padding:12px;background:#1877F2;color:#fff;border:none;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px;">
+  <span>f</span> Continue with Facebook
+</button>
+<div style="text-align:center;font-size:12px;color:#64748b;margin-bottom:14px;">— or use email —</div> 
+      
       <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
         <div id="signupFields">
           <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Store Name (Pangalan ng Tindahan)</label>
@@ -277,6 +282,15 @@ const SUPABASE_URL = "https://sbzseafyetvwtnxepyri.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNienNlYWZ5ZXR2d3RueGVweXJpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MTYzMjMsImV4cCI6MjExMTQ5MjMyM30.TXLlPnL4PUjCXAy_S8R863eqdVZAEir5GsbK3HhxDk8";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+    async function signInWithFacebook() {
+    const { error } = await sb.auth.signInWithOAuth({
+      provider: 'facebook',
+      options: {
+        redirectTo: 'https://tindahan-pos-theta.vercel.app/'
+      }
+    });
+    if (error) alert(error.message);
+  }
     // ==================== BILINGUAL DICTIONARY ====================
     const DICT = {
       en: {
