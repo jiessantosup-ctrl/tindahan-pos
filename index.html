@@ -20,18 +20,18 @@
 
   <!-- ==================== 1. PUBLIC LANDING PAGE ==================== -->
 <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-      <div class="max-w-5xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 shrink-0">
-          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-base sm:text-lg">T</div>
-          <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900">TindahanPOS</span>
+      <div class="max-w-5xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-1.5">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-base sm:text-lg shrink-0">T</div>
+          <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 truncate">TindahanPOS</span>
         </div>
-        <div class="flex items-center gap-1.5 sm:gap-2.5">
-          <button onclick="openHowItWorks()" title="How It Works" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer flex items-center gap-1 shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button onclick="openHowItWorks()" title="How It Works" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer flex items-center gap-1">
             <span>?</span><span class="hidden sm:inline" data-i18n="hiwBtnShort">How It Works</span>
           </button>
-          <button onclick="toggleGlobalLang()" class="px-2 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 shrink-0" id="landingLangBtn">EN | TL</button>
-          <button onclick="openAuthModal('login')" class="px-2 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-700 hover:text-emerald-700 shrink-0" data-i18n="signIn">Sign In</button>
-          <button onclick="openAuthModal('signup')" class="px-3 sm:px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm shrink-0" data-i18n="startTrialShort">Start Free Trial</button>
+          <button onclick="toggleGlobalLang()" class="px-2 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50" id="landingLangBtn">EN | TL</button>
+          <button onclick="openAuthModal('login')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 sm:bg-transparent text-xs sm:text-sm font-bold text-slate-800 hover:text-emerald-700" data-i18n="signIn">Sign In</button>
+          <button onclick="openAuthModal('signup')" class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm" data-i18n="startTrialShort">Start Free Trial</button>
         </div>
       </div>
     </header>
