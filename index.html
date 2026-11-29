@@ -656,19 +656,33 @@ hiwCta: "Subukan nang Libre (7 Days) →",
 
     function openAddItemModal() { if (guardWriteAction()) document.getElementById("addItemModal").classList.remove("hidden"); }
 
-    async function saveNewItem(e) {
+   async function saveNewItem(e) {
       e.preventDefault();
       if (!guardWriteAction()) return;
-      await sb.from("items").insert({
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      const { error } = await sb.from("items").insert({
         user_id: currentUser.id,
         name: document.getElementById("newItemName").value.trim(),
         category: document.getElementById("newItemCat").value.trim() || "General",
-        capital_price: parseFloat(document.getElementById("newItemCap").value),
-        selling_price: parseFloat(document.getElementById("newItemSell").value),
-        stock: parseInt(document.getElementById("newItemStock").value, 10),
-        reorder_level: parseInt(document.getElementById("newItemReorder").value, 10)
+        capital_price: parseFloat(document.getElementById("newItemCap").value) || 0,
+        selling_price: parseFloat(document.getElementById("newItemSell").value) || 0,
+        stock: parseInt(document.getElementById("newItemStock").value, 10) || 0,
+        reorder_level: parseInt(document.getElementById("newItemReorder").value, 10) || 5
       });
+
+      btn.disabled = false;
+      btn.textContent = "Save Item";
+
+      if (error) {
+        alert("Error saving item: " + error.message);
+        return;
+      }
+
       e.target.reset();
+      document.getElementById("newItemReorder").value = "5";
       document.getElementById("addItemModal").classList.add("hidden");
       await loadStoreData();
     }
@@ -693,20 +707,27 @@ hiwCta: "Subukan nang Libre (7 Days) →",
     async function saveNewUtang(e) {
       e.preventDefault();
       if (!guardWriteAction()) return;
-      await sb.from("utang").insert({
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      const { error } = await sb.from("utang").insert({
         user_id: currentUser.id,
         customer_name: document.getElementById("newUtangCustomer").value.trim(),
         notes: document.getElementById("newUtangNotes").value.trim(),
-        amount: parseFloat(document.getElementById("newUtangAmount").value)
+        amount: parseFloat(document.getElementById("newUtangAmount").value) || 0
       });
+
+      btn.disabled = false;
+      btn.textContent = "Save Utang";
+
+      if (error) {
+        alert("Error saving utang: " + error.message);
+        return;
+      }
+
       e.target.reset();
       document.getElementById("addUtangModal").classList.add("hidden");
-      await loadStoreData();
-    }
-
-    async function settleUtang(id) {
-      if (!guardWriteAction()) return;
-      await sb.from("utang").update({ is_paid: true }).eq("id", id);
       await loadStoreData();
     }
 
